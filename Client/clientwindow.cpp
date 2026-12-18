@@ -25,8 +25,8 @@ namespace {
 QPixmap makeAvatar(const QString &name, int size = 28)
 {
     static const QColor palette[] = {
-        QColor("#F7A8C4"), QColor("#9FD8C4"), QColor("#A8C8F0"),
-        QColor("#F6C98E"), QColor("#C6B4EC"), QColor("#EFAD9C")
+        QColor("#3F7FBF"), QColor("#4C8CC9"), QColor("#6E9BC9"),
+        QColor("#2B6CB8"), QColor("#5578A8"), QColor("#1B4B8F")
     };
     int index = 0;
     for (const QChar &ch : name)
@@ -83,52 +83,52 @@ ClientWindow::ClientWindow(QWidget *parent)
     root->addWidget(m_footerLabel);
 
     setStyleSheet(R"(
-        QWidget { font-family:"Microsoft YaHei"; font-size:10pt; color:#5B4B55; }
-        #root { background:#FFF8FA; }
-        #header { background:qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #FFE1EE, stop:0.5 #F3E8FF, stop:1 #E1F3FF); }
-        #brand { font-size:17pt; font-weight:bold; color:#C2537B; }
-        #slogan { font-size:9pt; color:#9C8590; }
-        #card { background:#FFFFFF; border:1px solid #F6E1EA; border-radius:12px; }
-        #cardTitle { font-size:10.5pt; font-weight:bold; color:#B45C80; }
-        #stateOn { background:#DFF5EB; color:#2E8B6E; border-radius:13px; padding:5px 16px; font-weight:bold; }
-        #stateOff { background:#FBE7EF; color:#C2537B; border-radius:13px; padding:5px 16px; font-weight:bold; }
-        #stateWait { background:#FFF3DA; color:#A8762A; border-radius:13px; padding:5px 16px; font-weight:bold; }
-        QPushButton#primary { background:qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #F9A8C4, stop:1 #F287AE);
+        QWidget { font-family:"Microsoft YaHei"; font-size:10pt; color:#22303F; }
+        #root { background:#F2F5FA; }
+        #header { background:qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #FFFFFF, stop:0.5 #F5F8FD, stop:1 #E8EFF9); }
+        #brand { font-size:17pt; font-weight:bold; color:#123E7C; }
+        #slogan { font-size:9pt; color:#6E7E96; }
+        #card { background:#FFFFFF; border:1px solid #DCE4EF; border-radius:12px; }
+        #cardTitle { font-size:10.5pt; font-weight:bold; color:#1B4B8F; }
+        #stateOn { background:#E7F0FD; color:#2C7A6B; border-radius:13px; padding:5px 16px; font-weight:bold; }
+        #stateOff { background:#EDF1F7; color:#123E7C; border-radius:13px; padding:5px 16px; font-weight:bold; }
+        #stateWait { background:#FBF4E4; color:#97702F; border-radius:13px; padding:5px 16px; font-weight:bold; }
+        QPushButton#primary { background:qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #2F74C0, stop:1 #2B6CB8);
             color:#FFFFFF; border:none; border-radius:15px; padding:7px 24px; font-weight:bold; }
-        QPushButton#primary:hover { background:#F58CB0; }
-        QPushButton#mint { background:qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #A8DCC8, stop:1 #8CCBB4);
+        QPushButton#primary:hover { background:#23599B; }
+        QPushButton#mint { background:qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #4C86C4, stop:1 #3E77B5);
             color:#FFFFFF; border:none; border-radius:15px; padding:7px 22px; font-weight:bold; }
-        QPushButton#ghost { background:#FFF3F7; color:#B45C80; border:1px solid #F3CBDC;
+        QPushButton#ghost { background:#F3F7FD; color:#1B4B8F; border:1px solid #C9D9EE;
             border-radius:15px; padding:6px 16px; }
-        QPushButton#send { background:qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #C6B4EC, stop:1 #AE9AE0);
+        QPushButton#send { background:qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #5578A8, stop:1 #1B4B8F);
             color:#FFFFFF; border:none; border-radius:15px; padding:8px 26px; font-weight:bold; }
-        QPushButton:disabled { background:#F0E7EB; color:#BBA8B2; border:none; }
-        QPushButton#primary:disabled { background:#F7E6EE; color:#C9AFBA; }
-        QPushButton#mint:disabled { background:#E9F3EE; color:#A9C4BA; }
-        QPushButton#send:disabled { background:#EDE8F6; color:#B8AED0; }
-        QPushButton#ghost:disabled { background:#FBF3F6; color:#C9B6BF; border:1px solid #F3E2EA; }
-        QLineEdit, QSpinBox, QComboBox { background:#FFFBFC; border:1px solid #F3D9E4; border-radius:9px;
-            padding:6px 9px; selection-background-color:#F9A8C4; }
-        QLineEdit:focus, QSpinBox:focus, QComboBox:focus { border:1px solid #F5A9C6; background:#FFFFFF; }
+        QPushButton:disabled { background:#EDF0F5; color:#A9B4C4; border:none; }
+        QPushButton#primary:disabled { background:#E3EAF5; color:#A9B4C4; }
+        QPushButton#mint:disabled { background:#E6EDF7; color:#A9B4C4; }
+        QPushButton#send:disabled { background:#E3EAF5; color:#A9B4C4; }
+        QPushButton#ghost:disabled { background:#F6F8FC; color:#AEB9C9; border:1px solid #E1E8F2; }
+        QLineEdit, QSpinBox, QComboBox { background:#FFFFFF; border:1px solid #D5DEEC; border-radius:9px;
+            padding:6px 9px; selection-background-color:#2F74C0; }
+        QLineEdit:focus, QSpinBox:focus, QComboBox:focus { border:1px solid #2B6CB8; background:#FFFFFF; }
         QSpinBox::up-button, QSpinBox::down-button { width:0px; border:none; }
         QComboBox::drop-down { border:none; width:18px; }
-        QComboBox QAbstractItemView { background:#FFFFFF; border:1px solid #F3D9E4;
-            selection-background-color:#FFE3EE; selection-color:#B45C80; }
+        QComboBox QAbstractItemView { background:#FFFFFF; border:1px solid #D5DEEC;
+            selection-background-color:#E7EFFA; selection-color:#1B4B8F; }
         QListWidget#members { border:none; background:transparent; }
         QListWidget#members::item { padding:6px 8px; border-radius:9px; }
-        QListWidget#members::item:selected { background:#FFE3EE; color:#B45C80; }
-        #scroll { background:#FFFCFD; border:none; }
-        #chatHost { background:#FFFCFD; }
-        #bubbleOther { background:#FFFFFF; border:1px solid #F2E2EA; border-radius:12px; }
-        #bubbleMine { background:qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #FFE1EE, stop:1 #FFD3E4); border:none; border-radius:12px; }
-        #bubbleHead { color:#7C6A73; font-size:8.5pt; }
-        #bubbleHeadMine { color:#B45C80; font-size:8.5pt; }
-        #bubbleText { color:#4B3C44; font-size:10.5pt; }
-        #sysText { color:#9B8892; font-size:9pt; }
-        #hint { color:#A9959E; font-size:8.5pt; }
-        #footer { color:#A9959E; font-size:9pt; }
+        QListWidget#members::item:selected { background:#E7EFFA; color:#1B4B8F; }
+        #scroll { background:#FBFCFF; border:none; }
+        #chatHost { background:#FBFCFF; }
+        #bubbleOther { background:#FFFFFF; border:1px solid #DFE7F2; border-radius:12px; }
+        #bubbleMine { background:qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #FFFFFF, stop:1 #DCE9FA); border:none; border-radius:12px; }
+        #bubbleHead { color:#6E7E96; font-size:8.5pt; }
+        #bubbleHeadMine { color:#1B4B8F; font-size:8.5pt; }
+        #bubbleText { color:#22303F; font-size:10.5pt; }
+        #sysText { color:#7A8798; font-size:9pt; }
+        #hint { color:#8C97A8; font-size:8.5pt; }
+        #footer { color:#8C97A8; font-size:9pt; }
         QScrollBar:vertical { width:9px; background:transparent; }
-        QScrollBar::handle:vertical { background:#F3D3E0; border-radius:4px; min-height:26px; }
+        QScrollBar::handle:vertical { background:#CBD7E6; border-radius:4px; min-height:26px; }
         QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0px; }
     )");
 
@@ -234,7 +234,7 @@ QWidget *ClientWindow::buildMemberCard()
     layout->setSpacing(8);
 
     QHBoxLayout *head = new QHBoxLayout;
-    QLabel *title = new QLabel("<span style='color:#9FD8C4;'>●</span>  在线成员", card);
+    QLabel *title = new QLabel("<span style='color:#4C8CC9;'>●</span>  在线成员", card);
     title->setObjectName("cardTitle");
     head->addWidget(title);
     head->addStretch();
@@ -266,7 +266,7 @@ QWidget *ClientWindow::buildChatCard()
     layout->setSpacing(8);
 
     QHBoxLayout *head = new QHBoxLayout;
-    QLabel *title = new QLabel("<span style='color:#C6B4EC;'>●</span>  聊天大厅", card);
+    QLabel *title = new QLabel("<span style='color:#5578A8;'>●</span>  聊天大厅", card);
     title->setObjectName("cardTitle");
     head->addWidget(title);
     head->addStretch();
@@ -389,7 +389,7 @@ void ClientWindow::onLoginAccepted(const QStringList &users)
     }
     setOnlineUi(true);
     refreshMembers(users);
-    appendSystem(QString("已连接服务器，昵称：%1，当前在线 %2 人").arg(m_me).arg(users.size()));
+    appendSystem(QString("已连接服务器，昵称：%1").arg(m_me));
     m_input->setFocus();
     m_footerLabel->setText(QString("已连接 %1:%2    身份 %3")
                                .arg(m_hostEdit->text()).arg(m_portBox->value()).arg(m_me));
@@ -470,7 +470,7 @@ void ClientWindow::appendBubble(const QString &name, const QString &text, const 
     QString head = name;
     if (isPrivate)
         head += "  ·  私聊";
-    QLabel *headLabel = new QLabel(QString("%1   <span style='color:#B7A6AF;'>%2</span>")
+    QLabel *headLabel = new QLabel(QString("%1   <span style='color:#8C97A8;'>%2</span>")
                                        .arg(head.toHtmlEscaped(), time.toHtmlEscaped()), bubble);
     headLabel->setObjectName(mine ? "bubbleHeadMine" : "bubbleHead");
 

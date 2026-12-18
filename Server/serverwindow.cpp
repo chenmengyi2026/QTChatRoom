@@ -21,8 +21,8 @@ namespace {
 QPixmap makeAvatar(const QString &name, int size = 26)
 {
     static const QColor palette[] = {
-        QColor("#F7A8C4"), QColor("#9FD8C4"), QColor("#A8C8F0"),
-        QColor("#F6C98E"), QColor("#C6B4EC"), QColor("#EFAD9C")
+        QColor("#3F7FBF"), QColor("#4C8CC9"), QColor("#6E9BC9"),
+        QColor("#2B6CB8"), QColor("#5578A8"), QColor("#1B4B8F")
     };
     int index = 0;
     for (const QChar &ch : name)
@@ -84,40 +84,40 @@ ServerWindow::ServerWindow(QWidget *parent)
     root->addWidget(m_footerLabel);
 
     setStyleSheet(R"(
-        QWidget { font-family:"Microsoft YaHei"; font-size:10pt; color:#5B4B55; }
-        #root { background:#FFF8FA; }
-        #header { background:qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #FFE1EE, stop:0.5 #FDECF4, stop:1 #E9F5FF); }
-        #title { font-size:17pt; font-weight:bold; color:#C2537B; }
-        #subtitle { font-size:9pt; color:#9C8590; }
-        #card { background:#FFFFFF; border:1px solid #F6E1EA; border-radius:12px; }
-        #cardTitle { font-size:10.5pt; font-weight:bold; color:#B45C80; }
-        #stateOn { background:#DFF5EB; color:#2E8B6E; border-radius:13px; padding:5px 16px; font-weight:bold; }
-        #stateOff { background:#FBE7EF; color:#C2537B; border-radius:13px; padding:5px 16px; font-weight:bold; }
-        QPushButton#primary { background:qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #F9A8C4, stop:1 #F287AE);
+        QWidget { font-family:"Microsoft YaHei"; font-size:10pt; color:#22303F; }
+        #root { background:#F2F5FA; }
+        #header { background:qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #FFFFFF, stop:0.5 #F5F8FD, stop:1 #E8EFF9); }
+        #title { font-size:17pt; font-weight:bold; color:#123E7C; }
+        #subtitle { font-size:9pt; color:#6E7E96; }
+        #card { background:#FFFFFF; border:1px solid #DCE4EF; border-radius:12px; }
+        #cardTitle { font-size:10.5pt; font-weight:bold; color:#1B4B8F; }
+        #stateOn { background:#E7F0FD; color:#2C7A6B; border-radius:13px; padding:5px 16px; font-weight:bold; }
+        #stateOff { background:#EDF1F7; color:#123E7C; border-radius:13px; padding:5px 16px; font-weight:bold; }
+        QPushButton#primary { background:qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #2F74C0, stop:1 #2B6CB8);
             color:#FFFFFF; border:none; border-radius:15px; padding:7px 24px; font-weight:bold; }
-        QPushButton#primary:hover { background:#F58CB0; }
-        QPushButton#mint { background:qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #A8DCC8, stop:1 #8CCBB4);
+        QPushButton#primary:hover { background:#23599B; }
+        QPushButton#mint { background:qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #4C86C4, stop:1 #3E77B5);
             color:#FFFFFF; border:none; border-radius:15px; padding:7px 22px; font-weight:bold; }
-        QPushButton#mint:hover { background:#8CCBB4; }
-        QPushButton#ghost { background:#FFF3F7; color:#B45C80; border:1px solid #F3CBDC;
+        QPushButton#mint:hover { background:#3E77B5; }
+        QPushButton#ghost { background:#F3F7FD; color:#1B4B8F; border:1px solid #C9D9EE;
             border-radius:15px; padding:6px 18px; }
-        QPushButton#ghost:hover { background:#FFE7F0; }
-        QPushButton:disabled { background:#F0E7EB; color:#BBA8B2; border:none; }
-        QPushButton#primary:disabled { background:#F7E6EE; color:#C9AFBA; }
-        QPushButton#mint:disabled { background:#E9F3EE; color:#A9C4BA; }
-        QPushButton#ghost:disabled { background:#FBF3F6; color:#C9B6BF; border:1px solid #F3E2EA; }
-        QSpinBox { background:#FFFBFC; border:1px solid #F3D9E4; border-radius:9px; padding:5px 8px; min-width:74px; }
-        QSpinBox:focus { border:1px solid #F5A9C6; background:#FFFFFF; }
+        QPushButton#ghost:hover { background:#E7EFFA; }
+        QPushButton:disabled { background:#EDF0F5; color:#A9B4C4; border:none; }
+        QPushButton#primary:disabled { background:#E3EAF5; color:#A9B4C4; }
+        QPushButton#mint:disabled { background:#E6EDF7; color:#A9B4C4; }
+        QPushButton#ghost:disabled { background:#F6F8FC; color:#AEB9C9; border:1px solid #E1E8F2; }
+        QSpinBox { background:#FFFFFF; border:1px solid #D5DEEC; border-radius:9px; padding:5px 8px; min-width:74px; }
+        QSpinBox:focus { border:1px solid #2B6CB8; background:#FFFFFF; }
         QSpinBox::up-button, QSpinBox::down-button { width:0px; border:none; }
         QListWidget#users { border:none; background:transparent; }
         QListWidget#users::item { padding:6px 8px; border-radius:9px; }
-        QListWidget#users::item:selected { background:#FFE3EE; color:#B45C80; }
-        QTextEdit#log { border:none; background:#FFFBFC; border-radius:9px;
-            font-family:Consolas,"Microsoft YaHei"; font-size:9pt; color:#6B5A63; }
-        QLabel#footer { color:#A9959E; font-size:9pt; }
-        QLabel#tick { color:#A9959E; font-size:9pt; }
+        QListWidget#users::item:selected { background:#E7EFFA; color:#1B4B8F; }
+        QTextEdit#log { border:none; background:#FFFFFF; border-radius:9px;
+            font-family:Consolas,"Microsoft YaHei"; font-size:9pt; color:#3A4A5E; }
+        QLabel#footer { color:#8C97A8; font-size:9pt; }
+        QLabel#tick { color:#8C97A8; font-size:9pt; }
         QScrollBar:vertical { width:8px; background:transparent; }
-        QScrollBar::handle:vertical { background:#F3D3E0; border-radius:4px; min-height:24px; }
+        QScrollBar::handle:vertical { background:#CBD7E6; border-radius:4px; min-height:24px; }
         QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0px; }
     )");
 
@@ -218,7 +218,7 @@ QWidget *ServerWindow::buildUserCard()
     layout->setSpacing(8);
 
     QHBoxLayout *head = new QHBoxLayout;
-    head->addWidget(makeCardTitle("在线成员", "#9FD8C4"));
+    head->addWidget(makeCardTitle("在线成员", "#4C8CC9"));
     head->addStretch();
     m_countLabel = new QLabel("0 人", card);
     m_countLabel->setObjectName("tick");
@@ -242,7 +242,7 @@ QWidget *ServerWindow::buildLogCard()
     layout->setSpacing(8);
 
     QHBoxLayout *head = new QHBoxLayout;
-    head->addWidget(makeCardTitle("服务器运行日志", "#A8C8F0"));
+    head->addWidget(makeCardTitle("服务器运行日志", "#6E9BC9"));
     head->addStretch();
     QLabel *tick = new QLabel("线程安全队列输出", card);
     tick->setObjectName("tick");
@@ -278,18 +278,18 @@ void ServerWindow::stopServer()
 
 void ServerWindow::appendLog(const QString &text)
 {
-    QString color = "#6B5A63";
-    if (text.contains("[上线]")) color = "#2E8B6E";
-    else if (text.contains("[下线]") || text.contains("[断开]")) color = "#C2537B";
-    else if (text.contains("[私聊]")) color = "#7A5FB0";
-    else if (text.contains("[广播]") || text.contains("[消息]")) color = "#3B78A8";
-    else if (text.contains("[启动]") || text.contains("[停止]")) color = "#C2537B";
-    else if (text.contains("[警告]") || text.contains("[错误]") || text.contains("[拒绝]")) color = "#C0603F";
+    QString color = "#3A4A5E";
+    if (text.contains("[上线]")) color = "#2C7A6B";
+    else if (text.contains("[下线]") || text.contains("[断开]")) color = "#123E7C";
+    else if (text.contains("[私聊]")) color = "#4C6EA8";
+    else if (text.contains("[广播]") || text.contains("[消息]")) color = "#2B6CB8";
+    else if (text.contains("[启动]") || text.contains("[停止]")) color = "#123E7C";
+    else if (text.contains("[警告]") || text.contains("[错误]") || text.contains("[拒绝]")) color = "#B26B3F";
 
     QString escaped = text;
     escaped.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
     const QString time = QTime::currentTime().toString("HH:mm:ss");
-    m_logView->append(QString("<span style='color:#B6A2AC;'>%1</span>  "
+    m_logView->append(QString("<span style='color:#9AA6B6;'>%1</span>  "
                               "<span style='color:%2;'>%3</span>").arg(time, color, escaped));
 }
 
